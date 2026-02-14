@@ -1,0 +1,183 @@
+body {
+    background-color: #f7d9da; /* Fondo rosado suave */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    position: relative;
+}
+
+.envelope-wrapper {
+    background: #f5f5f5;
+    height: 200px;
+    width: 300px;
+    position: relative;
+    cursor: pointer;
+}
+
+/* El fondo del sobre */
+.envelope {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #d6334a; /* Rojo oscuro para el fondo */
+    overflow: visible;
+}
+
+/* Los triangulos que forman el sobre cerrado */
+.envelope::before, .envelope::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: 3; /* Encima de la carta */
+    border-style: solid;
+}
+
+/* Solapa izquierda y derecha */
+.envelope::before {
+    border-width: 100px 150px 100px 150px; /* Alto y ancho */
+    border-color: transparent #e63950 transparent #e63950; /* Rojo principal */
+    bottom: 0;
+    left: 0;
+}
+
+/* Solapa de abajo */
+.envelope::after {
+    border-width: 0 150px 100px 150px;
+    border-color: transparent transparent #d12e43 transparent; 
+    bottom: 0;
+    left: 0;
+}
+
+/* La solapa de arriba */
+.envelope-wrapper .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 100px 150px 0 150px;
+    border-color: #f04d61 transparent transparent transparent;
+    z-index: 5; 
+    transform-origin: top;
+    transition: transform 0.4s ease-in-out 0.6s, z-index 0.2s linear 0.6s;
+}
+
+/* La carta en sí */
+.letter {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 90%;
+    background: white;
+    z-index: 2; 
+    transition: bottom 0.5s ease-in-out 0.4s; 
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: bottom 0.5s ease-in-out 0s;
+}
+
+.text {
+    font-size: 14px;
+    color: #444;
+}
+
+.text strong {
+    color: #d6334a;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* El corazón (sello) */
+.heart {
+    background-color: #ffbbc6;
+    display: inline-block;
+    height: 30px;
+    margin: 0 10px;
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-45deg);
+    width: 30px;
+    z-index: 6;
+    transition: transform 0.4s ease-in-out, opacity 0.2s;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+.heart:before, .heart:after {
+    content: "";
+    background-color: #ffbbc6;
+    border-radius: 50%;
+    height: 30px;
+    position: absolute;
+    width: 30px;
+}
+
+.heart:before {
+    top: -15px;
+    left: 0;
+}
+
+.heart:after {
+    left: 15px;
+    top: 0;
+}
+
+/* CLASES DE ANIMACIÓN */
+
+/* Abre la solapa */
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1; 
+    transition: transform 0.4s ease-in-out 0s, z-index 0.2s linear 0.2s;
+}
+
+/* Sube la carta */
+.envelope-wrapper.open .letter {
+    bottom: 120px; 
+    z-index: 10; 
+    transition: bottom 0.5s ease-in-out 0.4s, z-index 0s linear 0.8s;
+}
+
+/* Desvanece el corazón */
+.envelope-wrapper.open .heart {
+    opacity: 0;
+    transform: translateX(-50%) rotate(-45deg) scale(0);
+    z-index: 0;
+}
+/* EL CÓDIGO INVALUABLE (Easter Egg) */
+.easter-egg {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    font-family: 'Consolas', 'Courier New', monospace; /* Fuente de hacker */
+    font-size: 12px;
+    color: #000;
+    opacity: 0.1; /* Casi invisible para los muggles */
+    transition: all 0.5s ease;
+    z-index: 9999;
+    cursor: help;
+    pointer-events: auto;
+}
+
+/* Cuando el elegido pasa el mouse por encima */
+.easter-egg:hover {
+    opacity: 1;
+    color: #d4af37; /* Color Oro */
+    text-shadow: 0 0 5px #ffd700, 0 0 10px #d4af37; /* Resplandor dorado */
+    transform: scale(1.1) rotate(-2deg);
+    content: "Hecho con Gemini 💎"; /* (Opcional: CSS puro no cambia texto, pero el brillo basta) */
+}
